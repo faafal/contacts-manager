@@ -8,6 +8,20 @@ import org.junit.jupiter.api.Test;
 
 class ContactTest {
 
+  static Contact createContact(String phoneNumber) {
+    return new Contact(phoneNumber) {
+      @Override
+      public String getFields() {
+        return "";
+      }
+
+      @Override
+      public void modifyField(String field, String value) {
+
+      }
+    };
+  }
+
   @Test
   @DisplayName("Should correctly validate phone numbers")
   void testValidatePhoneNumber() {
@@ -43,15 +57,6 @@ class ContactTest {
         () -> assertEquals("", createContact("(123").getPhoneNumber(),
             "Unclosed parens are invalid")
     );
-  }
-
-  static Contact createContact(String phoneNumber) {
-    return new Contact(phoneNumber) {
-      @Override
-      public String getFields() {
-        return "";
-      }
-    };
   }
 
 }

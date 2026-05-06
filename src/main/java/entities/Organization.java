@@ -18,6 +18,16 @@ public class Organization extends Contact implements Serializable {
 
   @Override
   public String getFields() {
-    return "";
+    return "name, address, number";
+  }
+
+  @Override
+  public void modifyField(String field, String value) {
+    switch (field) {
+      case "number" -> this.setPhoneNumber(value);
+      case "name" -> this.organizationName = value;
+      case "address" -> this.address = value;
+      default -> throw new IllegalArgumentException();
+    }
   }
 }
