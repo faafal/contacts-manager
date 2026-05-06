@@ -8,27 +8,26 @@ public abstract class Contact implements Serializable {
   private String phoneNumber;
   private final LocalDateTime creationDate;
   private LocalDateTime lastEditDate;
-  private static final String REGEX = "^\\+?(\\(?[a-zA-Z0-9]+\\)?([\\s-]?))+$";
+  private static final String REGEX =
+      "^\\+?(?:\\([a-zA-Z0-9]+\\)|[a-zA-Z0-9]+(?:[ -]"
+      + "\\([a-zA-Z0-9]{2,}\\))?)(?:[ -][a-zA-Z0-9]{2,})*$";
+  private static final String EMPTY_PHONE_NUMBER = "";
 
-  public Contact(String phoneNumber) {
-    this.phoneNumber = phoneNumber;
+  public Contact(String phoneNumber) throws IllegalArgumentException {
+    this.phoneNumber = validatePhoneNumber(phoneNumber)?
+        phoneNumber : EMPTY_PHONE_NUMBER;
     this.creationDate = LocalDateTime.now();
     this.lastEditDate = this.creationDate;
   }
 
   public abstract String getFields();
 
-  public boolean setPhoneNumber(final String parsedPhoneNumber) {
-    if(validatePhoneNumber(parsedPhoneNumber)) {
-      this.phoneNumber = parsedPhoneNumber;
-      return true;
-    }else{
-      return false;
-    }
-  }
-
   private boolean validatePhoneNumber(final String parsedPhoneNumber) {
     return parsedPhoneNumber.matches(REGEX);
+  }
+
+  public String getPhoneNumber() {
+    return this.phoneNumber;
   }
 
 }
