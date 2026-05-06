@@ -1,11 +1,10 @@
 package command;
 
 public final class CommandFactory {
-  /**
-   * Private constructor for utility class.
-   */
   private CommandFactory() {
   }
 
-
+  public static Command create(String input) {
+    return CommandType.fromLabel(input).createCommand();
+  }
 }
