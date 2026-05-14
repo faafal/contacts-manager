@@ -1,10 +1,9 @@
 package command;
 
-import java.io.IOException;
+public final class UnknownCommand implements Command {
 
-public class UnknownCommand implements Command {
   @Override
-  public String execute() throws IOException {
-    return "Unknown CommandType";
+  public String execute() {
+    return "Unknown Command!";
   }
 }

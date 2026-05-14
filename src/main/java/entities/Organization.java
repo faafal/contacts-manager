@@ -1,8 +1,11 @@
 package entities;
 
 import java.io.Serializable;
+import java.util.Map;
+import java.util.function.Consumer;
 
 public class Organization extends Contact implements Serializable {
+
   private String organizationName;
   private String address;
 
@@ -17,17 +20,46 @@ public class Organization extends Contact implements Serializable {
   }
 
   @Override
-  public String getFields() {
-    return "name, address, number";
+  public Map<String, Consumer<String>> getEditableFields() {
+    return Map.of(
+        "name", val -> {
+          this.organizationName = val;
+          updateEditDate();
+        },
+        "address", val -> {
+          this.address = val;
+          updateEditDate();
+        },
+        "number", val -> {
+          this.setPhoneNumber(val);
+          updateEditDate();
+        }
+    );
+  }
+
+  public String getOrganizationName() {
+    return organizationName;
+  }
+
+  public String getAddress() {
+    return address;
   }
 
   @Override
-  public void modifyField(String field, String value) {
-    switch (field) {
-      case "number" -> this.setPhoneNumber(value);
-      case "name" -> this.organizationName = value;
-      case "address" -> this.address = value;
-      default -> throw new IllegalArgumentException();
-    }
+  public String toString() {
+    return "Organization name: " + organizationName + "\n"
+        + "Address: " + address + "\n"
+        + "Number: " + (phoneNumber.isEmpty() ? "[no number]" : phoneNumber) + "\n"
+        + "Time created: " + getCreationDate() + "\n"
+        + "Time last edit: " + getLastEditDate();
+  }
+
+  @Override
+  public String getName() {
+    return organizationName;
+  }
+
+  public String getSearchableString() {
+    return organizationName + " " + address + " " + phoneNumber;
   }
 }

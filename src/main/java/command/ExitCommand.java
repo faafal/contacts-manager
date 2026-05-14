@@ -1,10 +1,16 @@
 package command;
 
-import java.io.IOException;
+public final class ExitCommand implements Command {
 
-public class ExitCommand implements Command {
+  private final Runnable shutdownAction;
+
+  public ExitCommand(Runnable shutdownAction) {
+    this.shutdownAction = shutdownAction;
+  }
+
   @Override
-  public String execute() throws IOException {
+  public String execute() {
+    shutdownAction.run();
     return "";
   }
 }

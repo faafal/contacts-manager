@@ -3,6 +3,8 @@ package entities;
 import static org.junit.jupiter.api.Assertions.assertAll;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
+import java.util.Map;
+import java.util.function.Consumer;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -11,13 +13,18 @@ class ContactTest {
   static Contact createContact(String phoneNumber) {
     return new Contact(phoneNumber) {
       @Override
-      public String getFields() {
+      public Map<String, Consumer<String>> getEditableFields() {
+        return Map.of();
+      }
+
+      @Override
+      public String getName() {
         return "";
       }
 
       @Override
-      public void modifyField(String field, String value) {
-
+      public String getSearchableString() {
+        return "";
       }
     };
   }
