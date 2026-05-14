@@ -1,39 +1,53 @@
 package command;
 
+import engine.ContactsEngine;
 import java.util.Arrays;
-import java.util.function.Supplier;
+import java.util.function.BiFunction;
+import java.util.stream.Collectors;
+import util.ContactPrompt;
 
 public enum CommandType {
-  ADD("add", AddCommand::new),
-  LIST("list", ListCommand::new),
+  ADD("add", (engine, prompt) -> new AddCommand(engine::addContact, prompt::createNewContact)),
+  LIST("list", (engine, prompt) -> new ListCommand(engine::getContactList)),
   SEARCH("search", SearchCommand::new),
-  COUNT("count", CountCommand::new),
-  EXIT("exit", ExitCommand::new),
-  UNKNOWN("", UnknownCommand::new);
+  COUNT("count", (engine, prompt) -> new CountCommand(engine::getNumberOfContacts)),
+  EXIT("exit", (engine, prompt) -> new ExitCommand(() -> System.exit(0))),
+  UNKNOWN("", (engine, prompt) -> new UnknownCommand());
 
   private final String label;
-  private final Supplier<Command> constructor;
+  private final BiFunction<ContactsEngine, ContactPrompt, Command> factory;
 
-  CommandType(String label, Supplier<Command> constructor) {
+  CommandType(String label, BiFunction<ContactsEngine, ContactPrompt, Command> factory) {
     this.label = label;
-    this.constructor = constructor;
+    this.factory = factory;
   }
 
   public static CommandType fromLabel(String text) {
-    String cleanedInput = text == null ? "" : text.trim().toLowerCase();
-
+    String cleaned = (text == null) ? "" : text.trim().toLowerCase();
     return Arrays.stream(values())
-        .filter(type -> !type.label.isEmpty() && type.label.equals(cleanedInput))
+        .filter(t -> t.label.equals(cleaned))
         .findFirst()
         .orElse(UNKNOWN);
   }
 
-  public Command createCommand() {
-    return constructor.get();
+  public static String getOptionsList() {
+    StringBuilder builder = new StringBuilder();
+    builder.append("(");
+    String options = Arrays.stream(values())
+        .filter(token -> !token.equals(UNKNOWN))
+        .map(token -> token.toString().toLowerCase())
+        .collect(Collectors.joining(", "));
+    builder.append(options);
+    builder.append(")");
+    return builder.toString();
   }
 
   @Override
   public String toString() {
     return label;
+  }
+
+  public Command create(ContactsEngine engine, ContactPrompt prompt) {
+    return factory.apply(engine, prompt);
   }
 }
