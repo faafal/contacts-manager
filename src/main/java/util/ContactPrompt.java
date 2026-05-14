@@ -8,14 +8,27 @@ import java.time.LocalDateTime;
 import java.util.List;
 import java.util.stream.IntStream;
 
+/**
+ * Handles asking the user for contact information.
+ */
 public class ContactPrompt {
 
   private final IoHandler io;
 
+  /**
+   * Creates a prompt using an IoHandler.
+   *
+   * @param io The handler for I/O.
+   */
   public ContactPrompt(IoHandler io) {
     this.io = io;
   }
 
+  /**
+   * Asks the user to choose a contact type and creates it.
+   *
+   * @return The new contact object.
+   */
   public Contact createNewContact() {
     String type = io.askUntilValid(
         "Enter the type (person, organization): > ",
@@ -49,6 +62,13 @@ public class ContactPrompt {
     return new Organization(phoneNumber, name, address);
   }
 
+  /**
+   * Lets the user pick a contact from a provided list.
+   *
+   * @param results The list of contacts to choose from.
+   * @param context The current part of the app (e.g., search).
+   * @return The selected contact or null if they go back.
+   */
   public Contact selectFromList(List<Contact> results, String context) {
     if (results.isEmpty()) {
       io.writeLine("No results found.");
@@ -76,6 +96,13 @@ public class ContactPrompt {
     }
   }
 
+  /**
+   * Helper method for selecting contact.
+   *
+   * @param results {@link Contact} list to print.
+   * @param context context of use.
+   * @return next action to invoke.
+   */
   public String selectAction(List<Contact> results, String context) {
     if (results.isEmpty()) {
       io.writeLine("No results found.");
@@ -105,6 +132,11 @@ public class ContactPrompt {
     }
   }
 
+  /**
+   * Returns search query from user.
+   *
+   * @return The search query from user.
+   */
   public String getSearchPhrase() {
     return io.readLine("Enter search query: > ");
   }

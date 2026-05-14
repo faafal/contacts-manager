@@ -4,11 +4,21 @@ import java.io.Serializable;
 import java.util.Map;
 import java.util.function.Consumer;
 
+/**
+ * Represents an organization contact.
+ */
 public class Organization extends Contact implements Serializable {
 
   private String organizationName;
   private String address;
 
+  /**
+   * Creates an instance with provided data.
+   *
+   * @param parsedPhoneNumber Contact number.
+   * @param parsedOrganizationName organization name.
+   * @param parsedAddress organization address.
+   */
   public Organization(
       final String parsedPhoneNumber,
       final String parsedOrganizationName,

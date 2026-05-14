@@ -6,8 +6,16 @@ import java.util.Scanner;
 import util.ContactPrompt;
 import util.IoHandler;
 
+/**
+ * Main entry point class for the Phone Book application.
+ */
 public class Main {
 
+  /**
+   * Starts the program and initializes core components.
+   *
+   * @param args Command line arguments for file path.
+   */
   public static void main(String[] args) {
     String fileName = args.length > 0 ? args[0] : null;
 

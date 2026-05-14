@@ -6,6 +6,9 @@ import java.util.function.BiFunction;
 import java.util.stream.Collectors;
 import util.ContactPrompt;
 
+/**
+ * Enum for different types of menu commands.
+ */
 public enum CommandType {
   ADD("add", (engine, prompt) -> new AddCommand(engine::addContact, prompt::createNewContact)),
   LIST("list", (engine, prompt) -> new ListCommand(engine::getContactList)),
@@ -22,6 +25,12 @@ public enum CommandType {
     this.factory = factory;
   }
 
+  /**
+   * Converts a string label to a CommandType.
+   *
+   * @param text The input label from user.
+   * @return The matching CommandType or UNKNOWN.
+   */
   public static CommandType fromLabel(String text) {
     String cleaned = (text == null) ? "" : text.trim().toLowerCase();
     return Arrays.stream(values())
@@ -30,6 +39,11 @@ public enum CommandType {
         .orElse(UNKNOWN);
   }
 
+  /**
+   * Returns a formatted list of available command labels.
+   *
+   * @return String of options in parentheses.
+   */
   public static String getOptionsList() {
     StringBuilder builder = new StringBuilder();
     builder.append("(");
@@ -47,6 +61,13 @@ public enum CommandType {
     return label;
   }
 
+  /**
+   * Creates a new Command instance.
+   *
+   * @param engine The engine to use.
+   * @param prompt The prompt to use.
+   * @return A new Command object.
+   */
   public Command create(ContactsEngine engine, ContactPrompt prompt) {
     return factory.apply(engine, prompt);
   }

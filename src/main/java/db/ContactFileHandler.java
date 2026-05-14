@@ -10,14 +10,27 @@ import java.io.ObjectOutputStream;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ *  Handles reading and writing data to a file.
+ */
 public class ContactFileHandler {
 
   private final String filePath;
 
+  /**
+   * Creates a handler for a specific file.
+   *
+   * @param filePath Path to the database file.
+   */
   public ContactFileHandler(String filePath) {
     this.filePath = filePath;
   }
 
+  /**
+   * Saves contact proxies to the database file.
+   *
+   * @param data List of proxies to save.
+   */
   public void save(List<ContactProxy> data) {
     try (ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream(filePath))) {
       oos.writeObject(data);
@@ -26,6 +39,11 @@ public class ContactFileHandler {
     }
   }
 
+  /**
+   * Loads contact proxies from the database file.
+   *
+   * @return List of loaded proxies.
+   */
   public List<ContactProxy> load() {
     File file = new File(filePath);
     if (!file.exists()) {

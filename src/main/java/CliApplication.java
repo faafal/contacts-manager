@@ -14,6 +14,9 @@ import util.AppState;
 import util.ContactPrompt;
 import util.IoHandler;
 
+/**
+ * Main class that controls the application flow.
+ */
 public class CliApplication {
 
   private final ContactsEngine engine;
@@ -21,6 +24,14 @@ public class CliApplication {
   private final ContactPrompt prompt;
   private final ContactFileHandler fileHandler;
 
+  /**
+   * Creates the application with all needed services.
+   *
+   * @param contactsEngine The engine to manage contacts.
+   * @param io The handler for input and output.
+   * @param fileHandler The handler for saving and loading files.
+   * @param prompt The prompt to ask user for data.
+   */
   public CliApplication(
       final ContactsEngine contactsEngine,
       final IoHandler io,
@@ -33,6 +44,11 @@ public class CliApplication {
     this.fileHandler = fileHandler;
   }
 
+  /**
+   * Starts the main application loop.
+   *
+   * @throws IOException If there is an error with file operations.
+   */
   public void start() throws IOException {
     // Initialize contacts
     List<ContactProxy> contactsProxy = fileHandler.load();
@@ -143,6 +159,9 @@ public class CliApplication {
     }
   }
 
+  /**
+   * Saves contacts list to disk.
+   */
   public void saveData() {
     List<ContactProxy> proxies = ContactSerializer.toProxy(engine.getContactList());
     fileHandler.save(proxies);

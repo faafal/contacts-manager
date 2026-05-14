@@ -7,6 +7,9 @@ import java.util.Map;
 import java.util.function.Consumer;
 import util.Validator;
 
+/**
+ * Represents a person contact.
+ */
 public class Person extends Contact implements Serializable {
 
   private String firstName;
@@ -14,6 +17,15 @@ public class Person extends Contact implements Serializable {
   private LocalDateTime birthDate;
   private Gender gender;
 
+  /**
+   * Creates an instance with provided data.
+   *
+   * @param parsedPhoneNumber Contact number.
+   * @param parsedFirstName person's name.
+   * @param parsedLastName  person's last name.
+   * @param parsedBirthDate person's birthdate.
+   * @param parsedGender person's gender.
+   */
   public Person(
       final String parsedPhoneNumber,
       final String parsedFirstName,

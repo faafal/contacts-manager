@@ -8,8 +8,17 @@ import entities.Person;
 import entities.PersonProxy;
 import java.util.List;
 
+/**
+ * Helper to convert contacts for saving.
+ */
 public class ContactSerializer {
 
+  /**
+   * Converts contacts to serializable proxies.
+   *
+   * @param contacts List of domain contacts.
+   * @return List of proxies.
+   */
   public static List<ContactProxy> toProxy(List<Contact> contacts) {
     return contacts.stream()
         .<ContactProxy>map(c -> {
@@ -37,6 +46,12 @@ public class ContactSerializer {
         .toList();
   }
 
+  /**
+   * Converts proxies back to domain contact objects.
+   *
+   * @param proxies List of proxies from file.
+   * @return List of contacts.
+   */
   public static List<Contact> fromProxy(List<ContactProxy> proxies) {
     return proxies.stream()
         .map(p -> {
