@@ -1,19 +1,24 @@
 package entities;
 
 import java.io.Serializable;
-import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.function.Consumer;
+import util.Validator;
 
 public class Person extends Contact implements Serializable {
+
   private String firstName;
   private String lastName;
-  private LocalDate birthDate;
+  private LocalDateTime birthDate;
   private Gender gender;
 
   public Person(
       final String parsedPhoneNumber,
       final String parsedFirstName,
       final String parsedLastName,
-      final LocalDate parsedBirthDate,
+      final LocalDateTime parsedBirthDate,
       final Gender parsedGender
   ) {
     super(parsedPhoneNumber);
@@ -24,22 +29,69 @@ public class Person extends Contact implements Serializable {
   }
 
   @Override
-  public String getFields() {
-    return "name, surname, birth, gender, number";
+  public String getName() {
+    return firstName + " " + lastName;
   }
 
   @Override
-  public void modifyField(String field, String value) {
-    switch (field) {
-      case "number" -> this.setPhoneNumber(value);
-      case "name" -> this.firstName = value;
-      case "surname" -> this.lastName = value;
-      case "gender" -> gender = switch (value) {
-        case "male", "m" -> Gender.M;
-        case "female", "f" -> Gender.F;
-        default -> throw new IllegalArgumentException();
-      };
-      default -> throw new IllegalArgumentException();
-    }
+  public Map<String, Consumer<String>> getEditableFields() {
+    Map<String, Consumer<String>> fields = new HashMap<>();
+    fields.put("name", val -> {
+      this.firstName = val;
+      updateEditDate();
+    });
+    fields.put("surname", val -> {
+      this.lastName = val;
+      updateEditDate();
+    });
+    fields.put("number", val -> {
+      this.setPhoneNumber(val);
+      updateEditDate();
+    });
+    fields.put("birth", val -> {
+      this.birthDate = Validator.parseDateTime(val, System.out::println);
+      updateEditDate();
+    });
+    fields.put("gender", val -> {
+      Gender parsed = Validator.parseGender(val, System.out::println);
+      if (parsed != null) {
+        this.gender = parsed;
+        updateEditDate();
+      }
+    });
+    return fields;
+  }
+
+  public String getFirstName() {
+    return firstName;
+  }
+
+  public String getLastName() {
+    return lastName;
+  }
+
+  public LocalDateTime getBirthDate() {
+    return birthDate;
+  }
+
+  public Gender getGender() {
+    return gender;
+  }
+
+  @Override
+  public String toString() {
+    return
+        "Name: " + firstName + "\n"
+            + "Surname: " + lastName + "\n"
+            + "Birth date: " + (birthDate == null ? "[no data]" : birthDate) + "\n"
+            + "Gender: " + (gender == null ? "[no data]" : gender) + "\n"
+            + "Number: " + (phoneNumber.isEmpty() ? "[no data]" : phoneNumber) + "\n"
+            + "Time created: " + super.getCreationDate() + "\n"
+            + "Time last edit: " + super.getLastEditDate();
+  }
+
+  public String getSearchableString() {
+    return firstName + " " + lastName + " " + (birthDate != null ? birthDate.toString() : "")
+        + " " + (gender != null ? gender.toString() : "") + " " + phoneNumber;
   }
 }
