@@ -2,15 +2,16 @@ package entities;
 
 import java.io.Serializable;
 import java.time.LocalDateTime;
+import java.util.Map;
+import java.util.function.Consumer;
+import util.Validator;
 
 public abstract class Contact implements Serializable {
 
-  private static final String REGEX =
-      "^\\+?(?:\\([a-zA-Z0-9]+\\)|[a-zA-Z0-9]+(?:[ -]"
-          + "\\([a-zA-Z0-9]{2,}\\))?)(?:[ -][a-zA-Z0-9]{2,})*$";
+
   private static final String EMPTY_PHONE_NUMBER = "";
   private final LocalDateTime creationDate;
-  private String phoneNumber;
+  protected String phoneNumber;
   private LocalDateTime lastEditDate;
 
   public Contact(String phoneNumber) throws IllegalArgumentException {
@@ -19,20 +20,30 @@ public abstract class Contact implements Serializable {
     this.lastEditDate = this.creationDate;
   }
 
-  public abstract String getFields();
-
-  public abstract void modifyField(String field, String value);
-
-  private boolean validatePhoneNumber(final String parsedPhoneNumber) {
-    return parsedPhoneNumber.matches(REGEX);
+  public LocalDateTime getCreationDate() {
+    return creationDate;
   }
+
+  public LocalDateTime getLastEditDate() {
+    return lastEditDate;
+  }
+
+  protected void updateEditDate() {
+    this.lastEditDate = LocalDateTime.now();
+  }
+
+  public abstract Map<String, Consumer<String>> getEditableFields();
+
+  public abstract String getName();
+
+  public abstract String getSearchableString();
 
   public String getPhoneNumber() {
     return this.phoneNumber;
   }
 
   protected void setPhoneNumber(final String phoneNumber) {
-    this.phoneNumber = validatePhoneNumber(phoneNumber)
+    this.phoneNumber = Validator.validatePhoneNumber(phoneNumber)
         ? phoneNumber : EMPTY_PHONE_NUMBER;
   }
 
