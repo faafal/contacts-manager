@@ -23,7 +23,7 @@ The application navigation is managed by a context-aware state machine. Each use
 ---
 
 ## Installation & Building
-### Required JDK 21 version
+### Required JDK 23 version
 
 ### Windows
 ```bash
