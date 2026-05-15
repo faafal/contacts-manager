@@ -30,6 +30,15 @@ public class Organization extends Contact implements Serializable {
     this.address = parsedAddress;
   }
 
+  /**
+   * Constructs an organization contact with full historical data.
+   *
+   * @param parsedPhoneNumber Contact number.
+   * @param parsedOrganizationName organization name.
+   * @param parsedAddress organization address.
+   * @param creationDate When the contact was created.
+   * @param lastEditDate When the contact was last edited.
+   */
   public Organization(
       final String parsedPhoneNumber,
       final String parsedOrganizationName,
@@ -60,10 +69,20 @@ public class Organization extends Contact implements Serializable {
     );
   }
 
+  /**
+   * Returns the organization name.
+   *
+   * @return The organization name.
+   */
   public String getOrganizationName() {
     return organizationName;
   }
 
+  /**
+   * Returns the address of the organization.
+   *
+   * @return The address string.
+   */
   public String getAddress() {
     return address;
   }
@@ -77,6 +96,11 @@ public class Organization extends Contact implements Serializable {
         + "Time last edit: " + getLastEditDate();
   }
 
+  /**
+   * Returns the name of the organization.
+   *
+   * @return The first name.
+   */
   @Override
   public String getName() {
     return organizationName;

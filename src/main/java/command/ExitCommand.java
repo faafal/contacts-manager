@@ -10,10 +10,9 @@ public final class ExitCommand implements Command {
   private final Runnable shutdownAction;
 
   /**
-   * Creates a {@link Command} which when executed deletes contact from contact list.
+   * Creates a {@link Command} which when executed closes the application.
    *
-   * @param shutdownAction {@link FunctionalInterface} invoking
-   *                       {@link engine.ContactsEngine#removeContact(Contact)}.
+   * @param shutdownAction {@link Runnable} invoking the system exit logic.
    */
   public ExitCommand(Runnable shutdownAction) {
     this.shutdownAction = shutdownAction;

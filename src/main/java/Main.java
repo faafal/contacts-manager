@@ -11,13 +11,13 @@ import util.IoHandler;
  */
 public class Main {
 
-  /**1
+  /**
    * Starts the program and initializes core components.
    *
    * @param args Command line arguments for file path.
    */
   public static void main(String[] args) {
-    String fileName = args.length > 0 ? args[0] : null;
+    String fileName = args.length > 0 ? args[0] : "contacts.db";
 
     IoHandler ioHandler = new IoHandler(new Scanner(System.in, StandardCharsets.UTF_8));
     CliApplication app = new CliApplication(

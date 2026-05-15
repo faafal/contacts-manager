@@ -11,7 +11,7 @@ import java.time.LocalDateTime;
  * @param birthDate person birthdate.
  * @param gender person gender.
  * @param created person contact creation date.
- * @param edited person cotnact last edit date.
+ * @param edited person contact last edit date.
  */
 public record PersonProxy(
     String firstName,

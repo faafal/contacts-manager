@@ -30,6 +30,13 @@ public abstract class Contact implements Serializable {
     this.lastEditDate = this.creationDate;
   }
 
+  /**
+   * Constructs a contact with existing creation and edit timestamps.
+   *
+   * @param phoneNumber The phone number.
+   * @param creationDateTime When the contact was created.
+   * @param lastEditDateTime When the contact was last edited.
+   */
   public Contact(
       String phoneNumber,
       LocalDateTime creationDateTime,
@@ -38,7 +45,6 @@ public abstract class Contact implements Serializable {
     setPhoneNumber(phoneNumber);
     this.creationDate = creationDateTime;
     this.lastEditDate = lastEditDateTime;
-    this.lastEditDate = this.creationDate;
   }
 
   /**
@@ -67,7 +73,7 @@ public abstract class Contact implements Serializable {
   }
 
   /**
-   * Returns a map of fields tahth can be edited.
+   * Returns a map of fields that can be edited.
    *
    * @return A map of fields that can be edited.
    */

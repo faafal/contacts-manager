@@ -23,6 +23,8 @@ public final class CountCommand implements Command {
 
   /**
    * Shows how many records are in the book.
+   *
+   * @return A string with the total count of records.
    */
   @Override
   public String execute() {

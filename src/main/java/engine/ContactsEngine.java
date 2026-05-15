@@ -33,10 +33,20 @@ public class ContactsEngine {
     contactList.add(contact);
   }
 
+  /**
+   * Returns the total number of contacts in the engine.
+   *
+   * @return The count of contacts.
+   */
   public int getNumberOfContacts() {
     return contactList.size();
   }
 
+  /**
+   * Returns an unmodifiable list of all contacts.
+   *
+   * @return A list of contacts.
+   */
   public List<Contact> getContactList() {
     return Collections.unmodifiableList(contactList);
   }
@@ -77,10 +87,20 @@ public class ContactsEngine {
     }
   }
 
+  /**
+   * Gets the currently selected contact in the application context.
+   *
+   * @return The selected contact, or null if none.
+   */
   public Contact getSelectedContact() {
     return selectedContact;
   }
 
+  /**
+   * Sets the currently selected contact.
+   *
+   * @param contact The contact to select.
+   */
   public void setSelectedContact(Contact contact) {
     this.selectedContact = contact;
   }

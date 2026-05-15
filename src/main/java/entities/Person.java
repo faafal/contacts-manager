@@ -40,6 +40,17 @@ public class Person extends Contact implements Serializable {
     this.gender = parsedGender;
   }
 
+  /**
+   * Constructs a person contact with full historical data.
+   *
+   * @param parsedPhoneNumber Contact number.
+   * @param parsedFirstName person's name.
+   * @param parsedLastName  person's last name.
+   * @param parsedBirthDate person's birthdate.
+   * @param creationDate When the contact was created.
+   * @param lastEditDate When the contact was last edited.
+   * @param parsedGender person's gender.
+   */
   public Person(
       final String parsedPhoneNumber,
       final String parsedFirstName,
@@ -56,6 +67,11 @@ public class Person extends Contact implements Serializable {
     this.gender = parsedGender;
   }
 
+  /**
+   * Returns the first name of the person.
+   *
+   * @return The first name.
+   */
   @Override
   public String getName() {
     return firstName + " " + lastName;
@@ -90,18 +106,38 @@ public class Person extends Contact implements Serializable {
     return fields;
   }
 
+  /**
+   * Returns the first name of the person.
+   *
+   * @return The first name.
+   */
   public String getFirstName() {
     return firstName;
   }
 
+  /**
+   * Returns the last name of the person.
+   *
+   * @return The last name.
+   */
   public String getLastName() {
     return lastName;
   }
 
+  /**
+   * Returns the birthdate of the person.
+   *
+   * @return The birthdate or null if not specified.
+   */
   public LocalDateTime getBirthDate() {
     return birthDate;
   }
 
+  /**
+   * Returns the gender of the person.
+   *
+   * @return The gender or null if not specified.
+   */
   public Gender getGender() {
     return gender;
   }

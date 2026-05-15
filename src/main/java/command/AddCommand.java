@@ -28,6 +28,8 @@ public final class AddCommand implements Command {
 
   /**
    * Adds the new contact to the list.
+   *
+   * @return A status message confirming the record was added.
    */
   @Override
   public String execute() {

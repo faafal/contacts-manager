@@ -26,6 +26,8 @@ public final class ListCommand implements Command {
 
   /**
    * Shows all contacts in a list.
+   *
+   * @return A formatted string listing all current contacts.
    */
   @Override
   public String execute() {
