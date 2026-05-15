@@ -30,6 +30,17 @@ public abstract class Contact implements Serializable {
     this.lastEditDate = this.creationDate;
   }
 
+  public Contact(
+      String phoneNumber,
+      LocalDateTime creationDateTime,
+      LocalDateTime lastEditDateTime
+  ) throws IllegalArgumentException {
+    setPhoneNumber(phoneNumber);
+    this.creationDate = creationDateTime;
+    this.lastEditDate = lastEditDateTime;
+    this.lastEditDate = this.creationDate;
+  }
+
   /**
    * Returns date when the contact was created.
    *

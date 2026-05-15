@@ -40,6 +40,22 @@ public class Person extends Contact implements Serializable {
     this.gender = parsedGender;
   }
 
+  public Person(
+      final String parsedPhoneNumber,
+      final String parsedFirstName,
+      final String parsedLastName,
+      final LocalDateTime parsedBirthDate,
+      final LocalDateTime creationDate,
+      final LocalDateTime lastEditDate,
+      final Gender parsedGender
+  ) {
+    super(parsedPhoneNumber, creationDate, lastEditDate);
+    this.firstName = parsedFirstName;
+    this.lastName = parsedLastName;
+    this.birthDate = parsedBirthDate;
+    this.gender = parsedGender;
+  }
+
   @Override
   public String getName() {
     return firstName + " " + lastName;

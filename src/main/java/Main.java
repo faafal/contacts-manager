@@ -11,7 +11,7 @@ import util.IoHandler;
  */
 public class Main {
 
-  /**
+  /**1
    * Starts the program and initializes core components.
    *
    * @param args Command line arguments for file path.

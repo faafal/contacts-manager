@@ -61,13 +61,17 @@ public class ContactSerializer {
                 pp.firstName(),
                 pp.lastName(),
                 pp.birthDate(),
+                pp.created(),
+                pp.edited(),
                 pp.gender());
           } else {
             OrgProxy oo = (OrgProxy) p;
             return new Organization(
                 oo.phoneNumber(),
                 oo.organizationName(),
-                oo.address());
+                oo.address(),
+                oo.created(),
+                oo.edited());
           }
         })
         .toList();

@@ -1,6 +1,7 @@
 package entities;
 
 import java.io.Serializable;
+import java.time.LocalDateTime;
 import java.util.Map;
 import java.util.function.Consumer;
 
@@ -25,6 +26,18 @@ public class Organization extends Contact implements Serializable {
       final String parsedAddress
   ) {
     super(parsedPhoneNumber);
+    this.organizationName = parsedOrganizationName;
+    this.address = parsedAddress;
+  }
+
+  public Organization(
+      final String parsedPhoneNumber,
+      final String parsedOrganizationName,
+      final String parsedAddress,
+      final LocalDateTime creationDate,
+      final LocalDateTime lastEditDate
+  ) {
+    super(parsedPhoneNumber, creationDate, lastEditDate);
     this.organizationName = parsedOrganizationName;
     this.address = parsedAddress;
   }
